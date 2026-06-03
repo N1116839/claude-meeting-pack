@@ -1,0 +1,38 @@
+{
+  "_comment": "線上會議 MCP 設定範本 — 複製這段內容合併到 claude_desktop_config.json 的 mcpServers 區塊",
+  "mcpServers": {
+    "tldv": {
+      "_comment": "tl;dv：Google Meet + Zoom + Teams 三平台會議錄音/逐字稿/摘要",
+      "_signup": "https://app.tldv.io  (Business/Enterprise 帳號才有 API)",
+      "_api_key": "https://app.tldv.io/settings/api",
+      "command": "npx",
+      "args": ["-y", "tldv-mcp-server"],
+      "env": {
+        "TLDV_API_KEY": "YOUR_TLDV_API_KEY"
+      }
+    },
+    "zoom": {
+      "_comment": "Zoom：建立/管理會議、取得錄影、控制排程",
+      "_setup": "https://marketplace.zoom.us → 建立 Server-to-Server OAuth App",
+      "command": "npx",
+      "args": ["-y", "@fastmcp-me/zoom-mcp-server"],
+      "env": {
+        "ZOOM_CLIENT_ID": "YOUR_ZOOM_CLIENT_ID",
+        "ZOOM_CLIENT_SECRET": "YOUR_ZOOM_CLIENT_SECRET",
+        "ZOOM_ACCOUNT_ID": "YOUR_ZOOM_ACCOUNT_ID"
+      }
+    },
+    "teams": {
+      "_comment": "Microsoft Teams：訊息/會議/日曆管理（需 Azure AD App）",
+      "_setup": "https://portal.azure.com → Azure AD → App registrations",
+      "_scopes": "Team.ReadBasic.All, Channel.ReadBasic.All, ChannelMessage.Read.All, OnlineMeetings.ReadWrite",
+      "command": "npx",
+      "args": ["-y", "teams-mcp"],
+      "env": {
+        "CLIENT_ID": "YOUR_AZURE_CLIENT_ID",
+        "CLIENT_SECRET": "YOUR_AZURE_CLIENT_SECRET",
+        "TENANT_ID": "YOUR_AZURE_TENANT_ID"
+      }
+    }
+  }
+}
